@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PSM KARANG SERANG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --page-grad:linear-gradient(135deg,#ffeedd 0%,#fffdf8 42%,#dcf3ec 100%);
+  --surface:#ffffff;--surface-alt:#ffedd9;--text:#17202a;--dim:#55665f;
+  --border:#ecd9c6;--accent:#d90429;--accent2:#ff6b1a;--teal:#008f7a;
+  --good:#008f7a;--good-ink:#006452;--good-bg:#d7f2e9;
+  --warn-ink:#92400e;--warn-bg:#fdeec9;
+  --bad:#d90429;--bad-ink:#b40024;--bad-bg:#ffe0e6;
+  --grey:#7c8aa0;--dim-bg:#e7edf3;--zebra:#f0faf6;--total-bg:#ffe7cf;
+  --head-grad:linear-gradient(180deg,#ef4b16,#c40025);
+  --head-sub-grad:linear-gradient(180deg,#0aa184,#006b57);
+  --hero-grad:linear-gradient(135deg,#ffe3c2 0%,#ffffff 48%,#d7f2e9 100%);
+  --hero-border:#ffb37e;
+  --tile-a:linear-gradient(135deg,#ffd9ae,#fff1df);--tile-a-ink:#b33c05;
+  --tile-b:linear-gradient(135deg,#bdeadd,#e9faf3);
+  --f-bulan-bg:#d9f2e3;--f-bulan-ink:#166534;
+  --f-week-bg:#e7defc;--f-week-ink:#5b3ea8;
+  --f-satuan-bg:#fde2f3;--f-satuan-ink:#9d174d;
+  --f-item-bg:#ffe0d1;--f-item-ink:#b33c05;
+  --shadow:0 8px 24px rgba(217,4,41,.10),0 2px 8px rgba(0,143,122,.10);
+  --stick-top:120px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--page-grad:linear-gradient(135deg,#2a1710 0%,#101820 48%,#0c2420 100%);
+  --surface:#18222c;--surface-alt:#26323d;--text:#f4f7f5;--dim:#a9bab5;
+  --border:#31424f;--accent:#ff5a3c;--accent2:#ff9a3d;--teal:#2dd4bf;
+  --good:#2dd4bf;--good-ink:#5eead4;--good-bg:#0d3b31;
+  --warn-ink:#fcd34d;--warn-bg:#453208;
+  --bad:#fb4d6d;--bad-ink:#fda4af;--bad-bg:#4a1622;
+  --grey:#8a94a6;--dim-bg:#26323d;--zebra:#1c2b34;--total-bg:#3a2817;
+  --head-grad:linear-gradient(180deg,#d63a12,#9e001d);
+  --head-sub-grad:linear-gradient(180deg,#0b8570,#04503f);
+  --hero-grad:linear-gradient(135deg,#3a2113 0%,#18222c 50%,#0d332b 100%);
+  --hero-border:#8a4a22;
+  --tile-a:linear-gradient(135deg,#4a2c14,#2c2015);--tile-a-ink:#ffb37e;
+  --tile-b:linear-gradient(135deg,#0d3b31,#16281f);
+  --f-bulan-bg:#123524;--f-bulan-ink:#86efac;
+  --f-week-bg:#2e2350;--f-week-ink:#c4b5fd;
+  --f-satuan-bg:#4a1630;--f-satuan-ink:#f9a8d4;
+  --f-item-bg:#4a2413;--f-item-ink:#ffb37e;
+  --shadow:0 8px 24px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page-grad);background-attachment:fixed;color:var(--text);
+  font-family:"Barlow",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{min-height:40px;font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:10px 16px 44px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif}
+
+/* Filter sticky paling atas */
+.filters{position:sticky;top:8px;z-index:40;margin-top:4px;display:grid;gap:8px 6px;align-items:end;
+  grid-template-columns:1.15fr 1fr .75fr 1.3fr;
+  background:var(--surface);border:1.5px solid var(--hero-border);border-radius:20px;padding:8px 10px 10px;
+  box-shadow:inset 0 4px 0 var(--accent2),var(--shadow)}
+.filters .f{display:grid;gap:3px;min-width:0}
+.filters .f>span{font-size:11.5px;font-weight:700;color:var(--dim);padding-left:12px;line-height:1.2;white-space:nowrap}
+.filters select{border:0;border-radius:999px;background:var(--surface-alt);color:var(--text);width:100%;min-width:0;
+  padding:8px 20px 8px 10px;font-size:13px;font-weight:700;cursor:pointer;text-overflow:ellipsis}
+.filters select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.filters select option{background:var(--surface);color:var(--text)}
+.filters .f-bulan>span{color:var(--f-bulan-ink)} .filters .f-bulan select{background:var(--f-bulan-bg);color:var(--f-bulan-ink)}
+.filters .f-week>span{color:var(--f-week-ink)} .filters .f-week select{background:var(--f-week-bg);color:var(--f-week-ink)}
+.filters .f-satuan>span{color:var(--f-satuan-ink)} .filters .f-satuan select{background:var(--f-satuan-bg);color:var(--f-satuan-ink)}
+.filters .f-item>span{color:var(--f-item-ink)} .filters .f-item select{background:var(--f-item-bg);color:var(--f-item-ink)}
+@media(max-width:760px){
+  .wrap{padding:8px 10px 40px}
+  .filters{grid-template-columns:1fr 1fr;gap:7px 6px;padding:7px 8px 9px;border-radius:16px}
+  .filters select{font-size:12.5px;padding:7px 22px 7px 10px}
+  .filters .f>span{font-size:10.5px;padding-left:8px}
+}
+
+header.top{padding:16px 2px 2px}
+header.top h1{margin:0;font-size:clamp(36px,7vw,50px);font-weight:700;line-height:1;letter-spacing:.02em}
+header.top h1 .red{background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+header.top p{display:inline-block;margin:8px 0 0;padding:3px 12px;border-radius:999px;
+  background:var(--good-bg);font-size:13.5px;font-weight:700;color:var(--good-ink);line-height:1.5}
+header.top p.small{display:block;background:none;color:var(--dim);font-size:12.5px;font-weight:600;padding:2px 2px 0}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{margin:0;font-size:26px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";flex-shrink:0;width:7px;height:24px;border-radius:4px;
+  background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.card .sub{margin:4px 0 0 15px;font-size:12.5px;font-weight:600;color:var(--dim);line-height:1.5}
+.note{margin:10px 2px 0;font-size:12.5px;font-weight:600;color:var(--dim);line-height:1.55}
+.empty{margin-top:12px;padding:16px;border:1.5px dashed var(--hero-border);border-radius:14px;
+  font-size:13.5px;font-weight:600;color:var(--dim);line-height:1.55;text-align:center}
+
+/* Hero rekap */
+.hero{position:relative;overflow:hidden;margin-top:14px;background:var(--hero-grad);border-radius:20px;
+  padding:20px 18px 18px;border:1.5px solid var(--hero-border);box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,var(--teal))}
+.badge{display:inline-block;border-radius:9px;padding:3px 12px;color:#fff;background:var(--grey);
+  box-shadow:0 4px 12px rgba(23,32,42,.22);font-family:"Barlow Condensed","Barlow",sans-serif;
+  font-size:19px;font-weight:700;letter-spacing:.03em}
+.hero-title{margin:8px 0 0;font-size:14.5px;font-weight:600}
+.bigpct{display:flex;align-items:flex-end;gap:9px;margin-top:4px;flex-wrap:wrap}
+.bigpct .n{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(58px,10vw,76px);font-weight:700;line-height:.95}
+.bigpct .l{padding-bottom:9px;font-size:12.5px;font-weight:600;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.tile{background:linear-gradient(135deg,var(--surface-alt),var(--surface));border-radius:12px;padding:14px 6px;min-width:0}
+.tile .n{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(24px,6vw,42px);font-weight:600;line-height:1;white-space:nowrap}
+.tile .l{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--text);opacity:.75;line-height:1.35}
+.tile:first-child{background:var(--tile-a)} .tile:first-child .n{color:var(--tile-a-ink)}
+.tile:nth-child(2){background:var(--tile-b)} .tile:nth-child(2) .n{color:var(--good-ink)}
+.tile.gap{border:1.5px solid}
+.tile.gap.neg{background:var(--bad-bg);border-color:var(--bad)} .tile.gap.neg .n{color:var(--bad-ink)}
+.tile.gap.pos{background:var(--good-bg);border-color:var(--good)} .tile.gap.pos .n{color:var(--good-ink)}
+.tile.gap.zero{background:var(--dim-bg);border-color:var(--grey)} .tile.gap.zero .n{color:var(--dim)}
+.tile.gap .l small{display:block;font-size:11px;font-weight:600;opacity:.8}
+@media(max-width:760px){
+  .hero{padding:16px 12px 14px}
+  .tiles{gap:6px}.tile{padding:11px 3px}
+  .tile .n{font-size:clamp(13px,4.1vw,28px);letter-spacing:-.02em}
+  .tile .l{font-size:11px}.tile.gap .l small{font-size:9.5px}
+  .card{padding:14px 10px}
+}
+
+/* Matriks tercapai per jabatan per item — gradasi lima tingkat:
+   <25 merah tua, 25-49,99 oranye, 50-79,99 kuning,
+   80-94,99 hijau muda, >=95 hijau solid paling menonjol. */
+.matrix{margin-top:14px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:12px 12px 10px;box-shadow:0 4px 14px rgba(23,32,42,.10)}
+.matrix-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.matrix-head h3{margin:0;font-size:21px;font-weight:700;line-height:1.1}
+.matrix-head span{flex-shrink:0;font-size:11.5px;font-weight:700;color:var(--dim)}
+.matrix .chunk+.chunk{margin-top:12px}
+.matrix .chunk-label{margin:0 0 5px;font-family:"Barlow Condensed","Barlow",sans-serif;
+  font-size:15px;font-weight:700;letter-spacing:.03em;color:var(--f-week-ink)}
+.matrix table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.matrix th:first-child{width:152px}
+.matrix thead th{background:var(--head-sub-grad);color:#fff;text-align:center;
+  padding:8px 3px;font-size:12.5px;line-height:1.15;overflow-wrap:break-word;vertical-align:middle}
+.matrix thead th.l{text-align:left;padding-left:10px;border-radius:9px 0 0 0}
+.matrix thead th:last-child{border-radius:0 9px 0 0}
+.matrix td{padding:4px 3px;text-align:center}
+.matrix tbody th.jab{text-align:left;font-size:13.5px;font-weight:700;padding:4px 6px 4px 10px;line-height:1.2}
+.matrix .jab-short{display:none}
+.acv-cell{display:block;border-radius:8px;padding:4px 2px;font-weight:800;line-height:1.25;white-space:nowrap}
+.acv-cell b{font-size:16px;letter-spacing:-.01em}
+.acv-cell .den{font-size:13px;font-weight:700;opacity:.72}
+.acv-cell small{display:block;font-size:11px;font-weight:800;line-height:1.2}
+.acv-cell.b0{background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff}
+.acv-cell.b25{background:linear-gradient(135deg,#fdba74,#fb923c);color:#431407}
+.acv-cell.b50{background:linear-gradient(135deg,#fde047,#facc15);color:#713f12}
+.acv-cell.b80{background:linear-gradient(135deg,#86efac,#4ade80);color:#14532d}
+.acv-cell.b95{background:linear-gradient(135deg,#00b36b,#007a4d);color:#fff;
+  box-shadow:inset 0 0 0 2px #34d399,0 3px 10px rgba(0,150,90,.45)}
+.acv-cell.b95 .den{opacity:.92}
+.acv-cell.dim{background:var(--dim-bg);color:var(--dim)}
+@media(max-width:760px){
+  .matrix{padding:10px 7px 8px}
+  .matrix-head h3{font-size:19px}.matrix-head span{font-size:10.5px}
+  .matrix table{font-size:12px}
+  .matrix th:first-child{width:45px}
+  .matrix thead th{padding:6px 1px;font-family:"Barlow Condensed","Barlow",sans-serif;
+    font-size:11.5px;letter-spacing:.02em;vertical-align:bottom}
+  .matrix thead th.l{padding-left:4px;vertical-align:middle;font-size:10px;letter-spacing:0}
+  .matrix .jab-full{display:none}.matrix .jab-short{display:inline}
+  .matrix th.item-head span{display:inline-block;writing-mode:vertical-rl;
+    transform:rotate(180deg);white-space:nowrap;line-height:1}
+  .matrix td{padding:2.5px 1.5px}
+  .matrix tbody th.jab{padding:2.5px 2px 2.5px 5px;font-size:12.5px}
+  .acv-cell{padding:4px 0}.acv-cell b{font-size:14px}.acv-cell .den{font-size:11px}.acv-cell small{font-size:9px;letter-spacing:-.03em}
+}
+
+/* Tabel umum + freeze header mentok di bawah filter, kolom pertama nempel kiri */
+table.data{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:12px}
+table.data th,table.data td{padding:8px 6px;text-align:center;vertical-align:middle}
+table.data thead th{background:var(--head-grad);color:#fff;font-size:12.5px;line-height:1.2}
+table.data thead th:first-child{border-radius:10px 0 0 0}
+table.data thead th:last-child{border-radius:0 10px 0 0}
+table.data td.l,table.data th.l{text-align:left}
+table.data tbody tr:nth-child(even) td{background:var(--zebra)}
+table.data tbody tr.total td{background:var(--total-bg);font-weight:800}
+.freeze thead th{position:sticky;top:var(--stick-top);z-index:6;border-radius:0!important;
+  box-shadow:0 7px 9px -7px rgba(0,0,0,.55)}
+.freeze thead th:first-child{left:0;z-index:7}
+.freeze tbody td:first-child{position:sticky;left:0;z-index:3;background:var(--surface);
+  box-shadow:4px 0 6px -4px rgba(0,0,0,.30)}
+.freeze tbody tr:nth-child(even) td:first-child{background:var(--zebra)}
+.pct{display:inline-block;min-width:58px;border-radius:8px;padding:3px 7px;font-weight:800;white-space:nowrap}
+.pct.b0{background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff}
+.pct.b25{background:linear-gradient(135deg,#fdba74,#fb923c);color:#431407}
+.pct.b50{background:linear-gradient(135deg,#fde047,#facc15);color:#713f12}
+.pct.b80{background:linear-gradient(135deg,#86efac,#4ade80);color:#14532d}
+.pct.b95{background:linear-gradient(135deg,#00b36b,#007a4d);color:#fff;
+  box-shadow:inset 0 0 0 2px #34d399,0 3px 10px rgba(0,150,90,.45)}
+.pct.dim{background:var(--dim-bg);color:var(--dim)}
+.bar{height:8px;border-radius:99px;background:var(--dim-bg);overflow:hidden;min-width:44px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--teal))}
+.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.status.ok{background:var(--good-bg);color:var(--good-ink)}
+.status.no{background:var(--bad-bg);color:var(--bad-ink)}
+.status.mid{background:var(--warn-bg);color:var(--warn-ink)}
+.status.dim{background:var(--dim-bg);color:var(--dim)}
+.nama{font-weight:700;line-height:1.25;overflow-wrap:break-word}
+.nik{display:block;margin-top:1px;font-size:11px;font-weight:600;color:var(--dim)}
+.neg{color:var(--bad-ink);font-weight:700}.pos{color:var(--good-ink);font-weight:700}
+@media(max-width:760px){
+  table.data{font-size:12px}
+  table.data th,table.data td{padding:7px 3px}
+  .pct{min-width:50px;padding:3px 5px}
+  .status{padding:3px 7px;font-size:11px}
+}
+footer{margin-top:20px;padding:0 2px;font-size:12px;font-weight:600;color:var(--dim);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="filters" id="filters">
+    <label class="f f-bulan"><span>Bulan</span><select id="fBulan" aria-label="Filter bulan"></select></label>
+    <label class="f f-week"><span>Week</span><select id="fWeek" aria-label="Filter week"></select></label>
+    <label class="f f-satuan"><span>Satuan</span><select id="fSatuan" aria-label="Filter satuan">
+      <option value="qty">QTY</option><option value="rp">Rp</option></select></label>
+    <label class="f f-item"><span>Item</span><select id="fItem" aria-label="Filter item"></select></label>
+  </div>
+
+  <header class="top">
+    <h1>PSM <span class="red">KARANG SERANG</span></h1>
+    <p>T922 · SAT KARANG SERANG · AC PREHATIN</p>
+    <p class="small" id="periodLabel"></p>
+  </header>
+
+  <section class="hero" id="hero"></section>
+  <section class="card" id="rekapCard"></section>
+  <section class="card" id="itemCard"></section>
+  <section class="card" id="crewCard"></section>
+  <section class="card" id="empCard"></section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+var DATA = {"emp":[{"nik":"17041207","nama":"NURANI HIDAYAT","jabatan":"Chief Of Store","short":"COS"},{"nik":"21024817","nama":"ADETIA WINANDA","jabatan":"Assistant Chief of Store","short":"ACOS"},{"nik":"21101367","nama":"AGUNG ARIFIN","jabatan":"Assistant Chief of Store","short":"ACOS"},{"nik":"24110233","nama":"BAHRUL MUHIT","jabatan":"Crew","short":"Crew"},{"nik":"25076056","nama":"SITI MASITOH","jabatan":"Crew","short":"Crew"},{"nik":"26121125","nama":"ADISTI NURMALA","jabatan":"Crew","short":"Crew"}],"totals":{"01":{"1":{"qty":[461,698],"rp":[5330500,6001083]},"2":{"qty":[441,605],"rp":[6635400,7825854]},"3":{"qty":[643,675],"rp":[6751400,5190183]},"4":{"qty":[616,518],"rp":[5636400,3710363]}},"02":{"1":{"qty":[660,578],"rp":[6221395,5193962]},"2":{"qty":[1003,1050],"rp":[9958073,8873514]},"3":{"qty":[696,827],"rp":[7296600,9188649]},"4":{"qty":[498,339],"rp":[5834600,3748018]}},"03":{"1":{"qty":[755,719],"rp":[8233600,10545679]},"2":{"qty":[724,1085],"rp":[7281700,13513247]},"3":{"qty":[766,1174],"rp":[9322400,8316670]},"4":{"qty":[635,990],"rp":[8464100,7935225]}},"04":{"1":{"qty":[351,541],"rp":[5993900,5595315]},"2":{"qty":[379,549],"rp":[5284500,4058107]},"3":{"qty":[958,814],"rp":[6732700,6136127]},"4":{"qty":[958,894],"rp":[9984300,4290361]}},"05":{"1":{"qty":[394,607],"rp":[4331800,6176938]},"2":{"qty":[744,1101],"rp":[6125900,7291716]},"3":{"qty":[701,873],"rp":[7898700,6211350]},"4":{"qty":[825,865],"rp":[7660500,7449456]}},"06":{"1":{"qty":[659,818],"rp":[5989100,6371530]},"2":{"qty":[457,658],"rp":[4918900,5630094]},"3":{"qty":[780,712],"rp":[5607700,5482523]},"4":{"qty":[705,858],"rp":[6699800,7048646]}},"07":{"1":{"qty":[413,632],"rp":[5012800,4195501]},"2":{"qty":[475.2,539],"rp":[4699831,5209194]},"3":{"qty":[647,646],"rp":[8629800,4106125]},"4":{"qty":[721,925],"rp":[7330600,6646937]}},"08":{"1":{"qty":[480,686],"rp":[9288500,7877747]},"2":{"qty":[469,915],"rp":[5067100,5784773]},"3":{"qty":[635,1152],"rp":[5510500,8182073]},"4":{"qty":[427,795],"rp":[4561300,4597924]}},"09":{"1":{"qty":[507,701],"rp":[5794700,4628560]},"2":{"qty":[271,815],"rp":[3093019,6188829]},"3":{"qty":[488,607],"rp":[4603122,3630632]},"4":{"qty":[616,489],"rp":[8119300,6082974]}},"10":{"1":{"qty":[693,900],"rp":[7964500,5998379]},"2":{"qty":[781,607],"rp":[8676200,5545679]},"3":{"qty":[696,646],"rp":[6516300,5511622]},"4":{"qty":[728,608],"rp":[9202100,6630629]}},"11":{"1":{"qty":[686,933],"rp":[7619686,8956575]},"2":{"qty":[581,871],"rp":[6237087,8543963]},"3":{"qty":[806,611],"rp":[9344757,6104143]},"4":{"qty":[465,637],"rp":[6562489,5059730]}},"12":{"1":{"qty":[1013.0,544.0],"rp":null},"2":{"qty":[704.0,431.0],"rp":null}}},"rows":{"11":{"1":[["RINSO","25076056",8.0,29.0,1,23.0,82.0],["RINSO","24110233",8.0,27.0,1,23.0,82.0],["LE MINERALE","25076056",162.0,207.0,1,486.0,613.0],["LE MINERALE","24110233",162.0,197.0,1,486.0,613.0],["LE MINERALE","21024817",162.0,182.0,1,486.0,613.0],["ROMA","24110233",9.0,12.0,1,26.0,25.0],["ROMA","25076056",9.0,7.0,0,26.0,25.0],["ROMA","21024817",9.0,1.0,0,26.0,25.0],["VIDORAN","25076056",3.0,4.0,1,7.0,7.0],["BABY HAPPY","25076056",7.0,15.0,1,20.0,23.0],["BABY HAPPY","24110233",7.0,3.0,0,20.0,23.0],["LIFEBUOY","25076056",9.0,28.0,1,25.0,82.0],["LIFEBUOY","24110233",9.0,26.0,1,25.0,82.0],["PANTENE","25076056",5.0,3.0,0,15.0,23.0],["CHITATO","25076056",15.0,15.0,1,44.0,37.0],["CHITATO","24110233",15.0,12.0,0,44.0,37.0],["GLAD2GLOW","24110233",6.0,3.0,0,17.0,4.0]],"2":[["FF","24110233",39.0,12.0,0,117.0,134.0],["FF","25076056",39.0,9.0,0,117.0,134.0],["FF","21024817",39.0,3.0,0,117.0,134.0],["GLOW N LOVELY","24110233",4.0,21.0,1,11.0,23.0],["GLOW N LOVELY","25076056",4.0,1.0,0,11.0,23.0],["GLOW N LOVELY","21024817",4.0,1.0,0,11.0,23.0],["AQUA","24110233",91.0,210.0,1,271.0,386.0],["AQUA","21024817",91.0,166.0,1,271.0,386.0],["AQUA","25076056",91.0,5.0,0,271.0,386.0],["LEMONILO","25076056",15.0,6.0,0,44.0,17.0],["LEMONILO","24110233",15.0,4.0,0,44.0,17.0],["LEMONILO","21024817",15.0,2.0,0,44.0,17.0],["GENTLE GEN","25076056",16.0,93.0,1,46.0,93.0],["J&J PIATTOS","25076056",14.0,12.0,0,41.0,16.0],["J&J PIATTOS","24110233",14.0,2.0,0,41.0,16.0],["J&J PIATTOS","21024817",14.0,2.0,0,41.0,16.0],["SWEETY","24110233",4.0,2.0,0,10.0,5.0],["SWEETY","25076056",4.0,1.0,0,10.0,5.0],["SWEETY","21024817",4.0,1.0,0,10.0,5.0],["SWEETY","21101367",4.0,1.0,0,10.0,5.0],["NUVO","24110233",6.0,2.0,0,16.0,60.0],["NUVO","25076056",6.0,2.0,0,16.0,60.0],["NUVO","21024817",6.0,1.0,0,16.0,60.0],["KOPI KENANGAN","25076056",9.0,10.0,1,25.0,17.0],["KOPI KENANGAN","21024817",9.0,3.0,0,25.0,17.0],["KOPI KENANGAN","24110233",9.0,2.0,0,25.0,17.0]],"3":[["KINDER JOY","17041207",8.0,24.0,1,22.0,31.0],["KINDER JOY","25076056",8.0,5.0,0,22.0,31.0],["KINDER JOY","24110233",8.0,2.0,0,22.0,31.0],["SGM","25076056",4.0,8.0,1,12.0,11.0],["SGM","24110233",4.0,2.0,0,12.0,11.0],["ICHITAN","25076056",15.0,7.0,0,43.0,21.0],["ICHITAN","24110233",15.0,5.0,0,43.0,21.0],["ICHITAN","21024817",15.0,1.0,0,43.0,21.0],["LANG","24110233",20.0,6.0,0,60.0,17.0],["LANG","25076056",20.0,4.0,0,60.0,17.0],["LANG","17041207",20.0,1.0,0,60.0,17.0],["H & S","25076056",7.0,3.0,0,19.0,4.0],["H & S","24110233",7.0,1.0,0,19.0,4.0],["CIPTADENT","24110233",16.0,37.0,1,47.0,87.0],["CIPTADENT","21024817",16.0,4.0,0,47.0,87.0],["CIPTADENT","25076056",16.0,2.0,0,47.0,87.0],["JAZ1","25076056",7.0,4.0,0,20.0,10.0],["JAZ1","17041207",7.0,1.0,0,20.0,10.0],["FF UHT","25076056",65.0,160.0,1,195.0,181.0],["FF UHT","24110233",65.0,13.0,0,195.0,181.0],["FF UHT","21024817",65.0,1.0,0,195.0,181.0],["LE MINERALE","24110233",120.0,204.0,1,360.0,225.0],["LE MINERALE","25076056",120.0,10.0,0,360.0,225.0],["LE MINERALE","21024817",120.0,5.0,0,360.0,225.0],["LE MINERALE","21101367",120.0,2.0,0,360.0,225.0],["JOAYO","25076056",10.0,18.0,1,28.0,24.0],["JOAYO","24110233",10.0,1.0,0,28.0,24.0]],"4":[["FF SKM","17041207",16.0,13.0,0,48.0,37.0],["FF SKM","24110233",16.0,11.0,0,48.0,37.0],["FF SKM","25076056",16.0,1.0,0,48.0,37.0],["FF SKM","21024817",16.0,1.0,0,48.0,37.0],["GARNIER","17041207",8.0,1.0,0,24.0,6.0],["GARNIER","24110233",8.0,1.0,0,24.0,6.0],["GARNIER","21024817",8.0,1.0,0,24.0,6.0],["AQUA","24110233",41.0,110.0,1,122.0,269.0],["AQUA","25076056",41.0,20.0,0,122.0,269.0],["AQUA","21024817",41.0,4.0,0,122.0,269.0],["AQUA","17041207",41.0,2.0,0,122.0,269.0],["TANGO","25076056",28.0,18.0,0,82.0,80.0],["TANGO","24110233",28.0,6.0,0,82.0,80.0],["TANGO","17041207",28.0,2.0,0,82.0,80.0],["MY BABY","25076056",12.0,12.0,1,36.0,22.0],["MY BABY","24110233",12.0,4.0,0,36.0,22.0],["SUNSILK","25076056",3.0,5.0,1,9.0,5.0],["NIPIS MADU","25076056",31.0,142.0,1,93.0,147.0],["NIPIS MADU","24110233",31.0,4.0,0,93.0,147.0],["PEPSODENT","24110233",7.0,45.0,1,19.0,57.0],["PEPSODENT","25076056",7.0,9.0,1,19.0,57.0],["MAMA SUKA","25076056",7.0,9.0,1,21.0,12.0],["MAMA SUKA","24110233",7.0,3.0,0,21.0,12.0]]},"10":{"1":[["LEMONILO","24110233",15.0,28.0,1,45.0,54.0],["LEMONILO","25076056",15.0,15.0,1,45.0,54.0],["LEMONILO","21024817",15.0,2.0,0,45.0,54.0],["WONHAE","25076056",11.0,20.0,1,31.0,57.0],["WONHAE","24110233",11.0,19.0,1,31.0,57.0],["WONHAE","21024817",11.0,1.0,0,31.0,57.0],["LE MINERALE","24110233",112.0,596.0,1,334.0,617.0],["LE MINERALE","25076056",112.0,14.0,0,334.0,617.0],["VIDORAN","24110233",2.0,1.0,0,5.0,10.0],["SOKLIN","24110233",5.0,3.0,0,14.0,4.0],["SHINZUI","25076056",19.0,11.0,0,55.0,14.0],["SHINZUI","24110233",19.0,1.0,0,55.0,14.0],["BUAVITA","24110233",13.0,10.0,0,38.0,40.0],["BUAVITA","25076056",13.0,6.0,0,38.0,40.0],["FF UHT","25076056",53.0,68.0,1,159.0,96.0],["FF UHT","24110233",53.0,14.0,0,159.0,96.0],["FF UHT","21101367",53.0,3.0,0,159.0,96.0],["SWEETY","24110233",4.0,4.0,1,12.0,8.0],["SWEETY","25076056",4.0,2.0,0,12.0,8.0]],"2":[["OISHI","25076056",11.0,15.0,1,31.0,37.0],["OISHI","24110233",11.0,6.0,0,31.0,37.0],["WONHAE","25076056",13.0,11.0,0,37.0,20.0],["WONHAE","21024817",13.0,1.0,0,37.0,20.0],["AQUA","25076056",126.0,279.0,1,378.0,291.0],["AQUA","24110233",126.0,9.0,0,378.0,291.0],["AQUA","21024817",126.0,1.0,0,378.0,291.0],["FF UHT","24110233",65.0,9.0,0,194.0,167.0],["FF UHT","25076056",65.0,7.0,0,194.0,167.0],["MAMA LEMON","25076056",27.0,26.0,0,79.0,53.0],["MAMA LEMON","24110233",27.0,7.0,0,79.0,53.0],["JAZ1","25076056",5.0,4.0,0,14.0,5.0],["JAZ1","24110233",5.0,1.0,0,14.0,5.0],["VASELINE","25076056",10.0,3.0,0,29.0,10.0],["VASELINE","24110233",10.0,1.0,0,29.0,10.0],["BIORE","24110233",7.0,22.0,1,19.0,24.0]],"3":[["LE MINERALE","24110233",126.0,229.0,1,376.0,269.0],["LE MINERALE","25076056",126.0,29.0,0,376.0,269.0],["LE MINERALE","21024817",126.0,2.0,0,376.0,269.0],["PONDS","25076056",6.0,18.0,1,17.0,29.0],["PONDS","24110233",6.0,7.0,1,17.0,29.0],["PONDS","21024817",6.0,3.0,0,17.0,29.0],["SILVER QUEEN","24110233",21.0,25.0,1,62.0,69.0],["SILVER QUEEN","25076056",21.0,11.0,0,62.0,69.0],["SILVER QUEEN","21101367",21.0,8.0,0,62.0,69.0],["SILVER QUEEN","21024817",21.0,4.0,0,62.0,69.0],["PEPSODENT","24110233",9.0,12.0,1,25.0,30.0],["PEPSODENT","25076056",9.0,7.0,0,25.0,30.0],["PEPSODENT","21024817",9.0,3.0,0,25.0,30.0],["PEPSODENT","21101367",9.0,1.0,0,25.0,30.0],["POTABEE","25076056",14.0,7.0,0,40.0,23.0],["POTABEE","24110233",14.0,6.0,0,40.0,23.0],["POTABEE","21024817",14.0,1.0,0,40.0,23.0],["BAYGON","24110233",4.0,2.0,0,11.0,5.0],["BAYGON","25076056",4.0,1.0,0,11.0,5.0],["INDOMILK","24110233",45.0,17.0,0,133.0,209.0],["INDOMILK","25076056",45.0,1.0,0,133.0,209.0],["INDOMILK","21024817",45.0,1.0,0,133.0,209.0],["BISKIES","25076056",11.0,4.0,0,32.0,12.0],["BISKIES","24110233",11.0,2.0,0,32.0,12.0],["BISKIES","21101367",11.0,1.0,0,32.0,12.0]],"4":[["SEDAAP","25076056",10.0,31.0,1,29.0,66.0],["SEDAAP","24110233",10.0,29.0,1,29.0,66.0],["POCKY","24110233",20.0,10.0,0,58.0,25.0],["POCKY","25076056",20.0,4.0,0,58.0,25.0],["POCKY","21101367",20.0,1.0,0,58.0,25.0],["POCKY","21024817",20.0,1.0,0,58.0,25.0],["HAPPY TOS","25076056",32.0,18.0,0,94.0,63.0],["HAPPY TOS","24110233",32.0,16.0,0,94.0,63.0],["HAPPY TOS","21024817",32.0,2.0,0,94.0,63.0],["HAPPY TOS","21101367",32.0,1.0,0,94.0,63.0],["NESCAFE","25076056",8.0,2.0,0,24.0,3.0],["NESCAFE","21101367",8.0,1.0,0,24.0,3.0],["AQUA","25076056",75.0,242.0,1,224.0,267.0],["AQUA","24110233",75.0,7.0,0,224.0,267.0],["AQUA","21101367",75.0,5.0,0,224.0,267.0],["AQUA","21024817",75.0,1.0,0,224.0,267.0],["H N S","21024817",2.0,7.0,1,6.0,36.0],["H N S","25076056",2.0,7.0,1,6.0,36.0],["H N S","24110233",2.0,7.0,1,6.0,36.0],["H N S","21101367",2.0,7.0,1,6.0,36.0],["LANG","25076056",20.0,4.0,0,59.0,29.0],["LANG","24110233",20.0,1.0,0,59.0,29.0],["FF","25076056",78.0,9.0,0,234.0,119.0],["FF","24110233",78.0,2.0,0,234.0,119.0],["FF","21024817",78.0,1.0,0,234.0,119.0],["FF","21101367",78.0,1.0,0,234.0,119.0]]},"12":{"1":[["LE MINERALE","24110233",86.0,161.0,1,257.0,212.0],["LE MINERALE","25076056",86.0,22.0,0,257.0,212.0],["LE MINERALE","26121125",86.0,2.0,0,257.0,212.0],["PANTENE","25076056",10.0,25.0,1,30.0,27.0],["SHINZUI","25076056",8.0,2.0,0,24.0,25.0],["WONHAE","25076056",84.0,16.0,0,252.0,39.0],["WONHAE","24110233",84.0,9.0,0,252.0,39.0],["WONHAE","21024817",84.0,1.0,0,252.0,39.0],["WONHAE","21101367",84.0,1.0,0,252.0,39.0],["WONHAE","26121125",84.0,1.0,0,252.0,39.0],["MAMY POKO","25076056",6.0,5.0,0,16.0,10.0],["MAMY POKO","24110233",6.0,2.0,0,16.0,10.0],["MAMY POKO","26121125",6.0,1.0,0,16.0,10.0],["GENTLE GEN","25076056",23.0,10.0,0,69.0,27.0],["GENTLE GEN","24110233",23.0,9.0,0,69.0,27.0],["FF UHT","25076056",38.0,42.0,1,113.0,68.0],["FF UHT","24110233",38.0,15.0,0,113.0,68.0],["FF UHT","21101367",38.0,2.0,0,113.0,68.0],["WALLS","25076056",61.0,67.0,1,183.0,99.0],["WALLS","24110233",61.0,8.0,0,183.0,99.0],["WALLS","26121125",61.0,3.0,0,183.0,99.0],["SEDAAP MIE","24110233",9.0,6.0,0,25.0,25.0],["SEDAAP MIE","25076056",9.0,6.0,0,25.0,25.0],["SEDAAP MIE","26121125",9.0,2.0,0,25.0,25.0],["ROMA","24110233",15.0,4.0,0,44.0,12.0],["ROMA","25076056",15.0,3.0,0,44.0,12.0]],"2":[["GOOD TIME","21101367",13.0,2.0,0,37.0,14.0],["GOOD TIME","25076056",13.0,3.0,0,37.0,14.0],["GOOD TIME","24110233",13.0,5.0,0,37.0,14.0],["GOOD TIME","26121125",13.0,4.0,0,37.0,14.0],["PRINGLES","25076056",12.0,2.0,0,36.0,6.0],["PRINGLES","26121125",12.0,4.0,0,36.0,6.0],["FF SKM","26121125",61.0,57.0,0,182.0,57.0],["LIFEBUOY BW","24110233",14.0,11.0,0,41.0,13.0],["LIFEBUOY BW","25076056",14.0,2.0,0,41.0,13.0],["AQUA AIR MNRL","25076056",54.0,4.0,0,162.0,83.0],["AQUA AIR MNRL","24110233",54.0,79.0,1,162.0,83.0],["RICHEESE WFL KTG","26121125",5.0,1.0,0,13.0,5.0],["RICHEESE WFL KTG","24110233",5.0,3.0,0,13.0,5.0],["RICHEESE WFL KTG","25076056",5.0,1.0,0,13.0,5.0],["MILKU","24110233",54.0,4.0,0,162.0,238.0],["MILKU","25076056",54.0,234.0,1,162.0,238.0],["MAKARIZO","25076056",7.0,2.0,0,21.0,4.0],["MAKARIZO","24110233",7.0,1.0,0,21.0,4.0],["MAKARIZO","26121125",7.0,1.0,0,21.0,4.0],["KAHF","25076056",9.0,3.0,0,25.0,7.0],["KAHF","24110233",9.0,4.0,0,25.0,7.0],["DAIA DET","24110233",9.0,2.0,0,25.0,4.0],["DAIA DET","26121125",9.0,1.0,0,25.0,4.0],["DAIA DET","25076056",9.0,1.0,0,25.0,4.0]]}}};
+var MONTHS = [
+  {v:'ytd',label:'YTD Jan–Nov'},{v:'12',label:'Desember'},{v:'11',label:'November'},
+  {v:'10',label:'Oktober'},{v:'09',label:'September'},{v:'08',label:'Agustus'},
+  {v:'07',label:'Juli'},{v:'06',label:'Juni'},{v:'05',label:'Mei'},{v:'04',label:'April'},
+  {v:'03',label:'Maret'},{v:'02',label:'Februari'},{v:'01',label:'Januari'}
+];
+var MONTH_NAME = {'01':'Januari','02':'Februari','03':'Maret','04':'April','05':'Mei','06':'Juni',
+  '07':'Juli','08':'Agustus','09':'September','10':'Oktober','11':'November','12':'Desember'};
+var WEEK_DATES = {'1':'1–7','2':'8–15','3':'16–23','4':'24–akhir'};
+var EMP = DATA.emp;
+var empByNik = {}; EMP.forEach(function(e){ empByNik[e.nik]=e; });
+var JAB_ORDER = ['Crew','Assistant Chief of Store','Chief Of Store'];
+var JAB_SHORT = {'Crew':'Crew','Assistant Chief of Store':'ACOS','Chief Of Store':'COS'};
+
+var state = {bulan:'12', week:'2', satuan:'qty', item:'ALL'};
+var el = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function fmt(n){ return Math.round(n).toLocaleString('id-ID'); }
+function fmtVal(n){ return state.satuan==='rp' ? 'Rp'+fmt(n) : fmt(n); }
+function pctOf(a,t){ return t>0 ? a/t*100 : null; }
+function fmtPct(p){ return p===null ? '—' : p.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'; }
+function band(p){
+  if(p===null) return 'dim';
+  if(p>=95) return 'b95'; if(p>=80) return 'b80'; if(p>=50) return 'b50'; if(p>=25) return 'b25';
+  return 'b0';
+}
+function pctBadge(p){ return '<span class="pct '+band(p)+'">'+fmtPct(p)+'</span>'; }
+
+/* Minggu yang termasuk pilihan saat ini: [{bulan,week}] */
+function selectedWeeks(){
+  if(state.bulan==='ytd'){
+    var out=[];
+    ['01','02','03','04','05','06','07','08','09','10','11'].forEach(function(m){
+      if(state.week==='MTD'){ ['1','2','3','4'].forEach(function(w){ out.push({bulan:m,week:w}); }); }
+      else out.push({bulan:m,week:state.week});
+    });
+    return out;
+  }
+  if(state.week==='MTD'){
+    var ws = state.bulan==='12' ? ['1','2'] : ['1','2','3','4'];
+    return ws.map(function(w){ return {bulan:state.bulan,week:w}; });
+  }
+  return [{bulan:state.bulan,week:state.week}];
+}
+function periodText(){
+  var wk = state.week==='MTD' ? (state.bulan==='12' ? 'MTD Week 1–2' : 'MTD Week 1–4')
+    : 'Week '+state.week+' ('+(state.bulan==='12'&&state.week==='2' ? '8–11' : WEEK_DATES[state.week])+' '+ (state.bulan==='ytd'?'':MONTH_NAME[state.bulan].slice(0,3)) +')';
+  if(state.bulan==='ytd') return 'YTD Januari–November 2026 · '+wk;
+  return MONTH_NAME[state.bulan]+' 2026 · '+wk;
+}
+/* Total toko [target, penjualan] satuan terpilih, atau null bila belum ada data */
+function storeTotal(){
+  var t=0,a=0,any=false;
+  selectedWeeks().forEach(function(s){
+    var tot = DATA.totals[s.bulan] && DATA.totals[s.bulan][s.week];
+    if(tot && tot[state.satuan]){ t+=tot[state.satuan][0]; a+=tot[state.satuan][1]; any=true; }
+  });
+  return any ? [t,a] : null;
+}
+/* Baris per NIK pada periode terpilih (hanya Okt–Des), diberi tag week */
+function periodRows(){
+  var out=[];
+  selectedWeeks().forEach(function(s){
+    var rows = DATA.rows[s.bulan] && DATA.rows[s.bulan][s.week];
+    if(rows) rows.forEach(function(r){
+      out.push({item:r[0],nik:r[1],kasirTarget:r[2],kasirAktual:r[3],tercapai:r[4],
+        tokoTarget:r[5],tokoAktual:r[6],bulan:s.bulan,week:s.week});
+    });
+  });
+  return out;
+}
+function hasDetail(){ return periodRows().length>0; }
+/* Detail item toko: agregat per item (per week bila MTD agar item antar-week tidak tercampur) */
+function itemAgg(rows){
+  var map={}, order=[];
+  rows.forEach(function(r){
+    var key = r.bulan+'|'+r.week+'|'+r.item;
+    if(!map[key]){ map[key]={item:r.item,bulan:r.bulan,week:r.week,target:r.tokoTarget,aktual:r.tokoAktual}; order.push(key); }
+  });
+  return order.map(function(k){ return map[k]; });
+}
+
+function renderHero(){
+  var rows = periodRows();
+  var total = storeTotal();
+  var title = 'Rekap '+(state.satuan==='rp'?'Rupiah':'QTY')+' Toko';
+  var note = '';
+  if(state.item!=='ALL' && state.satuan==='qty'){
+    var items = itemAgg(rows).filter(function(i){ return i.item===state.item; });
+    if(items.length){
+      total = [items.reduce(function(s,i){return s+i.target;},0),
+               items.reduce(function(s,i){return s+i.aktual;},0)];
+      title = 'Rekap QTY Item '+state.item;
+    }
+  }
+  if(state.item!=='ALL' && state.satuan==='rp'){
+    note = '<p class="note">Rupiah per item belum tersedia untuk T922, angka di atas adalah total toko.</p>';
+  }
+  var html = '<span class="badge">T922</span><p class="hero-title">'+esc(title)+' · '+esc(periodText())+'</p>';
+  if(!total){
+    html += '<div class="empty">'+(state.satuan==='rp' && state.bulan==='12'
+      ? 'Data Rupiah Desember untuk T922 belum tersedia. Rekap QTY Desember sudah tampil pada satuan QTY.'
+      : 'Belum ada data untuk periode ini.')+'</div>';
+  } else {
+    var p = pctOf(total[1],total[0]), gap = total[1]-total[0];
+    html += '<div class="bigpct"><span class="n">'+fmtPct(p)+'</span><span class="l">ACV '+(state.satuan==='rp'?'Rupiah':'QTY')+'</span></div>'
+      + '<div class="tiles">'
+      + '<div class="tile"><div class="n">'+fmtVal(total[0])+'</div><div class="l">Target</div></div>'
+      + '<div class="tile"><div class="n">'+fmtVal(total[1])+'</div><div class="l">Penjualan</div></div>'
+      + '<div class="tile gap '+(gap<0?'neg':gap>0?'pos':'zero')+'"><div class="n">'+(gap>0?'+':'')+fmtVal(gap)+'</div>'
+      + '<div class="l">GAP<small>Penjualan − Target</small></div></div></div>' + note;
+  }
+  if(state.satuan==='qty') html += renderMatrix(rows);
+  el('hero').innerHTML = html;
+}
+
+function renderMatrix(rows){
+  if(!rows.length){
+    return '<div class="matrix"><div class="matrix-head"><h3>Tercapai per Jabatan per Item</h3></div>'
+      + '<div class="empty">Detail per jabatan &amp; per item tersedia mulai Oktober 2026.</div></div>';
+  }
+  /* Kelompokkan per (bulan, week) supaya MTD/YTD tetap muat satu layar */
+  var groups={}, order=[];
+  rows.forEach(function(r){
+    var key=r.bulan+'|'+r.week;
+    if(!groups[key]){ groups[key]={bulan:r.bulan,week:r.week,rows:[]}; order.push(key); }
+    groups[key].rows.push(r);
+  });
+  var multi = order.length>1;
+  var html = '<div class="matrix"><div class="matrix-head"><h3>Tercapai per Jabatan per Item</h3>'
+    + '<span>tercapai/total · %</span></div>';
+  order.forEach(function(key){
+    var g=groups[key];
+    var items=[];
+    g.rows.forEach(function(r){ if(items.indexOf(r.item)<0) items.push(r.item); });
+    if(state.item!=='ALL') items = items.filter(function(i){ return i===state.item; });
+    if(!items.length) return;
+    if(multi) html += '<div class="chunk"><p class="chunk-label">'+MONTH_NAME[g.bulan]+' · Week '+g.week+'</p>';
+    else html += '<div class="chunk">';
+    html += '<table><thead><tr><th class="l">Jabatan</th>'
+      + items.map(function(i){ return '<th class="item-head"><span>'+esc(i)+'</span></th>'; }).join('')
+      + '</tr></thead><tbody>';
+    JAB_ORDER.forEach(function(jab){
+      html += '<tr><th class="jab"><span class="jab-full">'+esc(jab)+'</span>'
+        + '<span class="jab-short">'+JAB_SHORT[jab]+'</span></th>';
+      items.forEach(function(item){
+        var rs = g.rows.filter(function(r){
+          return r.item===item && empByNik[r.nik] && empByNik[r.nik].jabatan===jab;
+        });
+        if(!rs.length){ html += '<td><span class="acv-cell dim" title="tanpa target"><b>—</b><small>&nbsp;</small></span></td>'; return; }
+        var ok = rs.filter(function(r){ return r.tercapai; }).length;
+        var p = ok/rs.length*100;
+        html += '<td><span class="acv-cell '+band(p)+'"><b>'+ok+'</b><span class="den">/'+rs.length+'</span>'
+          + '<small>'+(p>=100?'100%':fmtPct(p))+'</small></span></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+  });
+  html += '<p class="note">Warna mengikuti % tercapai per jabatan: di bawah 25% merah tua, 25–49,99% oranye, '
+    + '50–79,99% kuning, 80–94,99% hijau muda, 95% ke atas hijau solid. Total adalah karyawan jabatan itu '
+    + 'yang bertarget pada item tersebut.</p></div>';
+  return html;
+}
+
+function renderRekap(){
+  var satuanLabel = state.satuan==='rp' ? 'Rupiah' : 'QTY';
+  var html, rowsHtml='', totT=0, totA=0, any=false;
+  function line(label, tot, isTotal){
+    if(!tot) return '<tr'+(isTotal?' class="total"':'')+'><td class="l">'+esc(label)+'</td>'
+      + '<td colspan="4" style="color:var(--dim);font-weight:600">belum ada data</td></tr>';
+    var p=pctOf(tot[1],tot[0]), gap=tot[1]-tot[0];
+    return '<tr'+(isTotal?' class="total"':'')+'><td class="l">'+esc(label)+'</td>'
+      + '<td>'+fmtVal(tot[0])+'</td><td>'+fmtVal(tot[1])+'</td>'
+      + '<td class="'+(gap<0?'neg':'pos')+'">'+(gap>0?'+':'')+fmtVal(gap)+'</td>'
+      + '<td>'+pctBadge(p)+'</td></tr>';
+  }
+  function sumWeeks(list){
+    var t=0,a=0,ok=false;
+    list.forEach(function(s){
+      var tot=DATA.totals[s.bulan]&&DATA.totals[s.bulan][s.week];
+      if(tot&&tot[state.satuan]){ t+=tot[state.satuan][0]; a+=tot[state.satuan][1]; ok=true; }
+    });
+    return ok?[t,a]:null;
+  }
+  if(state.bulan==='ytd'){
+    html = '<h2>Rekap '+satuanLabel+' per Bulan</h2><p class="sub">YTD Januari–November 2026'
+      + (state.week==='MTD'?' · semua week':' · Week '+state.week+' saja')+'</p>';
+    ['01','02','03','04','05','06','07','08','09','10','11'].forEach(function(m){
+      var list = state.week==='MTD' ? ['1','2','3','4'].map(function(w){return{bulan:m,week:w};})
+        : [{bulan:m,week:state.week}];
+      rowsHtml += line(MONTH_NAME[m], sumWeeks(list), false);
+    });
+    rowsHtml += line('YTD Jan–Nov', storeTotal(), true);
+    if(state.satuan==='qty'){
+      rowsHtml += line('Desember (MTD s.d. 11 Des)', sumWeeks([{bulan:'12',week:'1'},{bulan:'12',week:'2'}]), false);
+    }
+  } else {
+    html = '<h2>Rekap '+satuanLabel+' per Week</h2><p class="sub">'+MONTH_NAME[state.bulan]+' 2026</p>';
+    ['1','2','3','4'].forEach(function(w){
+      var label='Week '+w+' ('+(state.bulan==='12'&&w==='2'?'8–11':WEEK_DATES[w])+' '+MONTH_NAME[state.bulan].slice(0,3)+')';
+      rowsHtml += line(label, sumWeeks([{bulan:state.bulan,week:w}]), false);
+    });
+    rowsHtml += line(state.bulan==='12'?'MTD (Week 1–2)':'MTD (Week 1–4)',
+      sumWeeks((state.bulan==='12'?['1','2']:['1','2','3','4']).map(function(w){return{bulan:state.bulan,week:w};})), true);
+  }
+  html += '<table class="data"><thead><tr><th class="l">'+(state.bulan==='ytd'?'Bulan':'Week')+'</th>'
+    + '<th>Target</th><th>Penjualan</th><th>GAP</th><th>ACV</th></tr></thead><tbody>'
+    + rowsHtml + '</tbody></table>';
+  el('rekapCard').innerHTML = html;
+}
+
+function renderItems(){
+  var html = '<h2>Detail Item</h2><p class="sub">Target &amp; penjualan QTY toko per item · '+esc(periodText())+'</p>';
+  if(state.satuan==='rp'){
+    html += '<div class="empty">Detail item hanya tersedia dalam QTY. Rupiah tersedia sebagai total toko pada rekap di atas.</div>';
+    el('itemCard').innerHTML = html; return;
+  }
+  var rows = periodRows();
+  var items = itemAgg(rows);
+  if(state.item!=='ALL') items = items.filter(function(i){ return i.item===state.item; });
+  if(!items.length){
+    html += '<div class="empty">Detail per item tersedia mulai Oktober 2026.</div>';
+    el('itemCard').innerHTML = html; return;
+  }
+  items.sort(function(x,y){
+    var px=pctOf(x.aktual,x.target)||0, py=pctOf(y.aktual,y.target)||0;
+    return py-px;
+  });
+  var multi = selectedWeeks().length>1;
+  var tT=0,tA=0, body='';
+  items.forEach(function(i){
+    tT+=i.target; tA+=i.aktual;
+    var p=pctOf(i.aktual,i.target), gap=i.aktual-i.target;
+    body += '<tr><td class="l"><span class="nama">'+esc(i.item)+'</span>'
+      + (multi?'<span class="nik">'+MONTH_NAME[i.bulan].slice(0,3)+' · Week '+i.week+'</span>':'')+'</td>'
+      + '<td>'+fmt(i.target)+'</td><td>'+fmt(i.aktual)+'</td>'
+      + '<td class="'+(gap<0?'neg':'pos')+'">'+(gap>0?'+':'')+fmt(gap)+'</td>'
+      + '<td>'+pctBadge(p)+'</td>'
+      + '<td><div class="bar"><i style="width:'+Math.min(100,p||0)+'%"></i></div></td></tr>';
+  });
+  body += '<tr class="total"><td class="l">Total item tercatat</td><td>'+fmt(tT)+'</td><td>'+fmt(tA)+'</td>'
+    + '<td class="'+(tA-tT<0?'neg':'pos')+'">'+(tA-tT>0?'+':'')+fmt(tA-tT)+'</td>'
+    + '<td>'+pctBadge(pctOf(tA,tT))+'</td><td></td></tr>';
+  html += '<table class="data freeze"><thead><tr><th class="l">Item</th><th>Target</th><th>Penjualan</th>'
+    + '<th>GAP</th><th>ACV</th><th></th></tr></thead><tbody>'+body+'</tbody></table>';
+  var total = storeTotal();
+  if(state.item==='ALL' && total && (Math.round(total[0])!==Math.round(tT) || Math.round(total[1])!==Math.round(tA))){
+    html += '<p class="note">Total toko pada rekap ('+fmt(total[0])+' / '+fmt(total[1])+') mengikuti data toko; '
+      + 'detail item di atas adalah item yang tercatat pada data per karyawan periode ini.</p>';
+  }
+  el('itemCard').innerHTML = html;
+}
+
+function crewMonths(){
+  if(state.bulan==='ytd') return ['10','11','12'];
+  if(['10','11','12'].indexOf(state.bulan)>=0) return [state.bulan];
+  return [];
+}
+function renderCrew(){
+  var html = '<h2>Target 4x ACV Crew per Bulan</h2>'
+    + '<p class="sub">Khusus Crew · wajib ACV minimal 1 item per week, total 4x dalam sebulan. '
+    + 'Status OK bila total tercapai sudah 4 atau lebih, walaupun menumpuk di satu week.</p>';
+  if(state.satuan==='rp'){
+    html += '<div class="empty">Target 4x ACV Crew dihitung dari pencapaian item (QTY). Ganti satuan ke QTY untuk melihatnya.</div>';
+    el('crewCard').innerHTML = html; return;
+  }
+  var months = crewMonths();
+  if(!months.length){
+    html += '<div class="empty">Detail pencapaian Crew tersedia mulai Oktober 2026.</div>';
+    el('crewCard').innerHTML = html; return;
+  }
+  var crew = EMP.filter(function(e){ return e.jabatan==='Crew'; });
+  months.forEach(function(m){
+    if(months.length>1) html += '<p class="note" style="font-weight:800;color:var(--text)">'
+      + MONTH_NAME[m]+' 2026'+(m==='12'?' (berjalan, s.d. 11 Des)':'')+'</p>';
+    var body='';
+    var sorted = crew.map(function(e){
+      var perWeek={}, total=0, anyData=false;
+      ['1','2','3','4'].forEach(function(w){
+        var rows=(DATA.rows[m]&&DATA.rows[m][w])||[];
+        var mine=rows.filter(function(r){ return r[1]===e.nik; });
+        if(mine.length) anyData=true;
+        perWeek[w]=mine.filter(function(r){ return r[4]; }).length;
+        perWeek[w+'_ada']=mine.length>0;
+        total+=perWeek[w];
+      });
+      return {e:e,perWeek:perWeek,total:total,anyData:anyData};
+    }).sort(function(x,y){ return x.total-y.total; });
+    sorted.forEach(function(s){
+      var status;
+      if(!s.anyData) status='<span class="status dim">Belum ada data</span>';
+      else if(s.total>=4) status='<span class="status ok">OK · '+s.total+'x</span>';
+      else if(s.total===0) status='<span class="status no">Belum ACV</span>';
+      else status='<span class="status mid">Kurang '+(4-s.total)+'x</span>';
+      body += '<tr><td class="l"><span class="nama">'+esc(s.e.nama)+'</span>'
+        + '<span class="nik">'+s.e.nik+'</span></td>'
+        + ['1','2','3','4'].map(function(w){
+            if(m==='12'&&(w==='3'||w==='4')) return '<td style="color:var(--dim)">—</td>';
+            if(!s.perWeek[w+'_ada']) return '<td style="color:var(--dim)">—</td>';
+            return '<td><strong>'+s.perWeek[w]+'</strong></td>';
+          }).join('')
+        + '<td><strong>'+(s.anyData?s.total:'—')+'</strong></td><td>'+status+'</td></tr>';
+    });
+    html += '<table class="data freeze"><thead><tr><th class="l">Crew</th><th>W1</th><th>W2</th>'
+      + '<th>W3</th><th>W4</th><th>Total</th><th>Status</th></tr></thead><tbody>'+body+'</tbody></table>';
+  });
+  html += '<p class="note">Angka per week adalah jumlah item yang tercapai pada week itu. '
+    + 'Tanda — berarti belum ada data pencapaian pada week tersebut.</p>';
+  el('crewCard').innerHTML = html;
+}
+
+function renderEmployees(){
+  var html = '<h2>Detail Karyawan</h2><p class="sub">6 karyawan T922 · target &amp; aktual kasir per item · '
+    + esc(periodText())+'</p>';
+  if(state.satuan==='rp'){
+    html += '<div class="empty">Detail karyawan hanya tersedia dalam QTY. Ganti satuan ke QTY untuk melihatnya.</div>';
+    el('empCard').innerHTML = html; return;
+  }
+  var rows = periodRows();
+  if(state.item!=='ALL') rows = rows.filter(function(r){ return r.item===state.item; });
+  /* Rekap per karyawan: selalu tampil 6 orang */
+  var body='';
+  var jabRank={'Chief Of Store':0,'Assistant Chief of Store':1,'Crew':2};
+  EMP.slice().sort(function(x,y){ return jabRank[x.jabatan]-jabRank[y.jabatan]; }).forEach(function(e){
+    var mine=rows.filter(function(r){ return r.nik===e.nik; });
+    var ok=mine.filter(function(r){ return r.tercapai; }).length;
+    body += '<tr><td class="l"><span class="nama">'+esc(e.nama)+'</span>'
+      + '<span class="nik">'+e.nik+' · '+esc(e.jabatan)+'</span></td>'
+      + '<td>'+(mine.length?ok:'—')+'</td><td>'+(mine.length?(mine.length-ok):'—')+'</td>'
+      + '<td>'+(mine.length?pctBadge(ok/mine.length*100):'<span class="pct dim">—</span>')+'</td></tr>';
+  });
+  html += '<table class="data"><thead><tr><th class="l">Karyawan</th><th>Tercapai</th>'
+    + '<th>Tidak</th><th>% Tercapai</th></tr></thead><tbody>'+body+'</tbody></table>';
+  if(!rows.length){
+    html += '<div class="empty">Detail pencapaian per karyawan tersedia mulai Oktober 2026.</div>';
+    el('empCard').innerHTML = html; return;
+  }
+  var sorted = rows.slice().sort(function(x,y){
+    var ex=empByNik[x.nik], ey=empByNik[y.nik];
+    if(jabRank[ex.jabatan]!==jabRank[ey.jabatan]) return jabRank[ex.jabatan]-jabRank[ey.jabatan];
+    if(ex.nama!==ey.nama) return ex.nama<ey.nama?-1:1;
+    if(x.bulan!==y.bulan) return x.bulan<y.bulan?-1:1;
+    if(x.week!==y.week) return x.week<y.week?-1:1;
+    return x.item<y.item?-1:1;
+  });
+  var multi = selectedWeeks().length>1;
+  var dbody='';
+  sorted.forEach(function(r){
+    var e=empByNik[r.nik];
+    var p=pctOf(r.kasirAktual,r.kasirTarget);
+    dbody += '<tr><td class="l"><span class="nama">'+esc(e.nama)+'</span>'
+      + '<span class="nik">'+JAB_SHORT[e.jabatan]+(multi?' · '+MONTH_NAME[r.bulan].slice(0,3)+' W'+r.week:'')+'</span></td>'
+      + '<td class="l">'+esc(r.item)+'</td>'
+      + '<td>'+fmt(r.kasirTarget)+'</td><td>'+fmt(r.kasirAktual)+'</td>'
+      + '<td>'+pctBadge(p)+'</td>'
+      + '<td><span class="status '+(r.tercapai?'ok':'no')+'">'+(r.tercapai?'Tercapai':'Tidak')+'</span></td></tr>';
+  });
+  html += '<table class="data freeze"><thead><tr><th class="l">Karyawan</th><th class="l">Item</th>'
+    + '<th>Target Kasir</th><th>Aktual</th><th>ACV</th><th>Status</th></tr></thead><tbody>'
+    + dbody + '</tbody></table>';
+  el('empCard').innerHTML = html;
+}
+
+function refreshItemOptions(){
+  var items=[];
+  periodRows().forEach(function(r){ if(items.indexOf(r.item)<0) items.push(r.item); });
+  items.sort();
+  if(state.item!=='ALL' && items.indexOf(state.item)<0) state.item='ALL';
+  el('fItem').innerHTML = '<option value="ALL">Semua Item</option>'
+    + items.map(function(i){ return '<option value="'+esc(i)+'"'+(i===state.item?' selected':'')+'>'+esc(i)+'</option>'; }).join('');
+}
+function render(){
+  refreshItemOptions();
+  el('periodLabel').textContent = 'Periode: '+periodText()
+    + (state.bulan==='12' ? ' · data s.d. 11 Desember 2026' : '');
+  renderHero(); renderRekap(); renderItems(); renderCrew(); renderEmployees();
+  updateStick();
+}
+function updateStick(){
+  var f=el('filters');
+  document.documentElement.style.setProperty('--stick-top',(f.offsetHeight+16)+'px');
+}
+
+el('fBulan').innerHTML = MONTHS.map(function(m){
+  return '<option value="'+m.v+'"'+(m.v===state.bulan?' selected':'')+'>'+m.label+'</option>';
+}).join('');
+el('fWeek').innerHTML = '<option value="MTD">MTD</option>'
+  + ['1','2','3','4'].map(function(w){
+      return '<option value="'+w+'"'+(w===state.week?' selected':'')+'>Week '+w+'</option>';
+    }).join('');
+el('fBulan').addEventListener('change',function(){ state.bulan=this.value; state.item='ALL'; render(); });
+el('fWeek').addEventListener('change',function(){ state.week=this.value; state.item='ALL'; render(); });
+el('fSatuan').addEventListener('change',function(){ state.satuan=this.value; render(); });
+el('fItem').addEventListener('change',function(){ state.item=this.value; render(); });
+window.addEventListener('resize',updateStick);
+
+el('foot').innerHTML = 'PSM KARANG SERANG · T922-SAT KARANG SERANG · AC PREHATIN.<br>'
+  + 'Data toko Januari–November 2026 (QTY &amp; Rupiah per week), detail per item &amp; per karyawan '
+  + 'Oktober–Desember 2026. Desember berjalan: Week 1 (1–7 Des) dan Week 2 (8–11 Des); '
+  + 'Rupiah Desember belum tersedia. Detail karyawan menampilkan 6 karyawan T922 saat ini.';
+render();
+</script>
+</body>
+</html>
